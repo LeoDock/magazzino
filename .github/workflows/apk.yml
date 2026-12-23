@@ -20,7 +20,8 @@ jobs:
       - name: Pubblica nella release "apk"
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
-          cp android/app/build/outputs/apk/release/app-release.apk GiacenzeTubolari.apk
+          cp android/app/build/outputs/apk/consulta/release/app-consulta-release.apk GiacenzeTubolari.apk
+          cp android/app/build/outputs/apk/completa/release/app-completa-release.apk MagazzinoTubolari.apk
           gh release view apk >/dev/null 2>&1 || gh release create apk --title "App Giacenze Tubolari" --notes "App Android di sola consultazione delle giacenze."
-          gh release upload apk GiacenzeTubolari.apk --clobber
-          gh release edit apk --notes "App Android di sola consultazione delle giacenze. Versione 1.${{ github.run_number }} del $(date +%d/%m/%Y)."
+          gh release upload apk GiacenzeTubolari.apk MagazzinoTubolari.apk --clobber
+          gh release edit apk --notes "GiacenzeTubolari.apk = sola consultazione. MagazzinoTubolari.apk = programma completo (scansione QR, carico/scarico, etichette). Versione 1.${{ github.run_number }} del $(date +%d/%m/%Y)."
