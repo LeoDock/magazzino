@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1f3a5f">
+<link rel="manifest" href="manifest-consulta.json">
+<link rel="icon" href="icon-192.png">
 <title>Giacenze Tubolari Profilsider</title>
 <style>
 :root{--bg:#eef1f5;--card:#fff;--ink:#16181d;--ink2:#5b6270;--line:#e3e7ee;--grey:#dcdfe4;--crit:#a50e0e;--crit-bg:#f8d4d1;--brand:#1f3a5f}
@@ -154,6 +156,7 @@ window.aggiornaDaApp = carica;   // chiamata dall'app Android quando torna in pr
 const fissaNav = () => { $('#cat').style.top = $('header').offsetHeight + 'px'; };
 addEventListener('resize', fissaNav); fissaNav();
 disegna(); carica();
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>
